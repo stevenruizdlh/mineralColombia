@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <h1>Lista de carbon</h1>
+    <table class="table table-dark table-striped-columns">
+        <thead>
+            <th>codigoCarbon</th>
+            <th>categoriaCarbon</th>
+            <th>ubicacionRegiones</th>
+            <th>produccionAnualTon</th>
+        </thead>
+        <tbody id="cuerpo-tabla">
+
+        </tbody>
+    </table>
+    <script>
+        async function obtenerDatos() {
+            respuesta = await fetch("http://127.0.0.1:5000/carbon");
+            console.log(respuesta);
+            datos = await respuesta.json();
+            console.log(datos);
+            cuerpoTabla = document.getElementById("cuerpo-tabla");
+            cuerpoTabla.innerHTML = " ";
+            datos.forEach(carbon => {
+                fila = document.createElement("tr");
+                fila.innerHTML = `<td>${carbon.codigoCarbon}</td><td>${carbon.categoriaCarbon}</td><td>${carbon.ubicacionRegiones}</td><td>${carbon.produccionAnualTon}</td>`;
+                cuerpoTabla.appendChild(fila);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded",obtenerDatos)
+    </script>
+</body>
+</html>
